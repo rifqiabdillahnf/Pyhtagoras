@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Matematika Santuy — Pythagoras Kelas VIII SMP</title>
+<style>
+:root{--ink:#17324d;--muted:#64748b;--teal:#0f766e;--mint:#5eead4;--blue:#2563eb;--orange:#d97706;--red:#dc2626;--line:#dbe4ee;--panel:#f1f7f8}
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:22px}
+.hero{background:linear-gradient(120deg,#075985,#0f766e);color:white;padding:26px;border-radius:20px;box-shadow:0 12px 30px #0f766e22}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;opacity:.85}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:8px 0}.hero p{margin:8px 0 0;opacity:.9}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{background:#ffffff25;border-radius:30px;padding:5px 12px;font-size:12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:18px 0 14px;background:white;border:1px solid var(--line);border-radius:13px;padding:5px}.tab{flex:1;min-width:115px;border:0;background:transparent;padding:12px 8px;border-radius:9px;color:var(--muted);font-weight:700}.tab.active{background:#dff7f2;color:#075e57}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #17324d08}
+h2{font-size:20px;margin:0 0 5px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:13px}.stage{background:linear-gradient(145deg,#f4fbfc,#e8f4f5);border-radius:14px;padding:12px}svg{display:block;width:100%;height:auto;max-height:350px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;color:var(--ink);font-weight:650;font-size:14px}.btn.primary{background:#0f766e;color:white;border-color:#0f766e}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.active{background:#dff7f2;border-color:#0f766e;color:#075e57}
+.range-row{margin:14px 0}.range-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;font-size:14px}input[type=range]{width:100%;accent-color:#0f766e}
+.info{background:var(--panel);padding:13px;border-radius:11px;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.metric{background:var(--panel);border-radius:11px;padding:12px;text-align:center}.metric strong{display:block;font-size:clamp(20px,3vw,27px);overflow-wrap:anywhere}.metric span{font-size:12px;color:var(--muted)}
+.formula{background:var(--panel);border-radius:12px;padding:15px;text-align:center;margin-top:10px}.formula strong{font-size:clamp(19px,3vw,25px)}.answer{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:8px 0}.answer:disabled{cursor:default}.answer.correct{border:2px solid #16a34a;background:#f0fdf4}.feedback{margin-top:12px;padding:12px;border-radius:10px;background:var(--panel);min-height:45px}.progress{height:9px;background:#e7edf2;border-radius:20px;overflow:hidden}.progress>div{height:100%;width:0;background:#0f766e;transition:width .3s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.hero{padding:21px}.card{padding:14px}.tab{min-width:100px;font-size:12px}}
+
+.edit-toolbar{position:sticky;top:8px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;
+  align-items:center;background:#fff;border:1px solid #cbd5e1;border-radius:12px;
+  padding:10px;margin:12px 0;box-shadow:0 4px 14px #17324d18}
+.edit-toolbar button{border:0;border-radius:9px;padding:9px 13px;font-weight:700;background:#0f766e;color:#fff}
+.edit-toolbar button.secondary{background:#e2e8f0;color:#17324d}
+.edit-hint{font-size:12px;color:#64748b}
+body.editing [data-editable="true"]{outline:1px dashed #0f766e;outline-offset:3px;cursor:text}
+@media print{.edit-toolbar{display:none}}
+
+#designEditor{position:fixed;right:14px;top:14px;z-index:100000;width:min(340px,calc(100vw - 28px));
+max-height:calc(100vh - 28px);overflow:auto;background:#fff;color:#17324d;border:1px solid #cbd5e1;
+border-radius:14px;box-shadow:0 14px 40px #0f172a30;padding:14px;font:13px/1.4 system-ui}
+#designEditor[hidden]{display:none}
+#designEditor h3{font-size:16px;margin:0 0 8px}
+#designEditor .de-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#designEditor label{display:block;font-weight:650;margin:5px 0}
+#designEditor input,#designEditor select,#designEditor textarea{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:7px;padding:7px;background:#fff;color:#17324d;font:inherit}
+#designEditor input[type=color]{height:35px;padding:3px}
+#designEditor input[type=range]{padding:0}
+#designEditor button{border:0;border-radius:8px;padding:8px 10px;background:#0f766e;color:white;font-weight:700;cursor:pointer}
+#designEditor button.alt{background:#e2e8f0;color:#17324d}
+#designEditor .de-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+#designEditor .de-note{color:#64748b;font-size:11px}
+.de-selected{outline:3px solid #f59e0b!important;outline-offset:2px!important}
+body.de-selecting [data-de-target="1"]{cursor:pointer}
+@media print{#designEditor{display:none!important}}
+</style>
+
+
+
+</head>
+<body class=""><div class="wrap" data-de-target="1">
+
+
+
+
+<div id="designEditor" hidden="">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h3 spellcheck="true">🎨 Editor Desain Website</h3>
+    <button type="button" class="alt" id="deClose">Tutup</button>
+  </div>
+  <p class="de-note" spellcheck="true">Klik elemen pada halaman untuk memilihnya, lalu ubah properti desainnya.</p>
+  <button type="button" id="deSelect" style="width:100%">🖱️ Pilih elemen di halaman</button>
+  <div class="de-row">
+    <div><label spellcheck="true">Warna teks</label><input id="deColor" type="color" value="#17324d"></div>
+    <div><label spellcheck="true">Warna latar</label><input id="deBg" type="color" value="#ffffff"></div>
+  </div>
+  <div class="de-row">
+    <div><label spellcheck="true">Ukuran teks (px)</label><input id="deFontSize" type="number" min="8" max="100" value="16"></div>
+    <div><label spellcheck="true">Jenis huruf</label><select id="deFont"><option value="">Asli</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Courier New</option><option>system-ui</option></select></div>
+  </div>
+  <div class="de-row">
+    <div><label spellcheck="true">Jarak dalam / padding (px)</label><input id="dePadding" type="number" min="0" max="100" value="0"></div>
+    <div><label spellcheck="true">Jarak luar / margin (px)</label><input id="deMargin" type="number" min="0" max="100" value="0"></div>
+  </div>
+  <div class="de-row">
+    <div><label spellcheck="true">Sudut / radius (px)</label><input id="deRadius" type="number" min="0" max="100" value="0"></div>
+    <div><label spellcheck="true">Lebar (%)</label><input id="deWidth" type="number" min="10" max="100" value="100"></div>
+  </div>
+  <div class="de-row">
+    <div><label spellcheck="true">Perataan teks</label><select id="deAlign"><option value="">Asli</option><option value="left">Kiri</option><option value="center">Tengah</option><option value="right">Kanan</option><option value="justify">Rata kanan-kiri</option></select></div>
+    <div><label spellcheck="true">Ketebalan teks</label><select id="deWeight"><option value="">Asli</option><option value="400">Normal</option><option value="600">Semi tebal</option><option value="700">Tebal</option><option value="800">Sangat tebal</option></select></div>
+  </div>
+  <div class="de-row">
+    <div><label spellcheck="true">Tampilan</label><select id="deDisplay"><option value="">Asli</option><option value="block">Satu baris penuh</option><option value="inline-block">Sebaris</option><option value="none">Sembunyikan</option></select></div>
+    <div><label spellcheck="true">Garis tepi</label><select id="deBorder"><option value="">Asli</option><option value="none">Tanpa garis</option><option value="1px solid #17324d">Tipis gelap</option><option value="2px solid #0f766e">Tebal hijau</option><option value="2px dashed #d97706">Putus-putus</option></select></div>
+  </div>
+  <label spellcheck="true">Ganti teks elemen terpilih</label>
+  <textarea id="deText" rows="3" placeholder="Pilih elemen teks untuk mengubah isinya"></textarea>
+  <div class="de-actions">
+    <button type="button" id="deUp" class="alt">↑ Naik</button>
+    <button type="button" id="deDown" class="alt">↓ Turun</button>
+    <button type="button" id="deHide" class="alt">Sembunyikan</button>
+    <button type="button" id="deReset" class="alt">Reset gaya</button>
+  </div>
+  <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">
+  <h3 spellcheck="true">🌈 Desain seluruh halaman</h3>
+  <div class="de-row">
+    <div><label spellcheck="true">Warna halaman</label><input id="dePageBg" type="color" value="#edf3f7"></div>
+    <div><label spellcheck="true">Warna utama</label><input id="dePrimary" type="color" value="#0f766e"></div>
+  </div>
+  <div class="de-actions">
+    <button type="button" id="deSave">⬇️ Unduh hasil desain</button>
+    <button type="button" id="dePrint" class="alt">Cetak / PDF</button>
+  </div>
+  <p class="de-note" spellcheck="true">Perubahan desain tersimpan dalam file HTML yang diunduh. Simpan salinan sebelum memuat ulang halaman.</p>
+</div>
+
+<header class="hero" data-de-target="1"><div class="eyebrow" data-de-target="1">INTERACTIVE MATHEMATICS&nbsp;</div>
+<h1 data-de-target="1" spellcheck="true">📐 GASKENN! TAKLUKKAN PYTHAGORAS</h1>
+<p data-de-target="1" spellcheck="true">Matematika gak susah kookk!! yang penting berani coba dan pahami</p>
+<div class="pills" data-de-target="1"><span class="pill" data-de-target="1" spellcheck="true">Matematika Kelas VIII SMP</span><span class="pill" data-de-target="1" spellcheck="true">Eksplorasi interaktif</span><span class="pill" data-de-target="1" spellcheck="true">Uji coba pemahaman</span><p style="margin:14px 0 0;font-weight:700" data-de-target="1" spellcheck="true">✨ "PELAUT YANG HEBAT TIDAK AKAN LAHIR DARI LAUT YANG TENANG"</p></div></header>
+<nav class="tabs" aria-label="Navigasi materi" data-de-target="1">
+<button class="tab active" data-tab="explore" data-de-target="1">① Eksplorasi</button><button class="tab" data-tab="theory" data-de-target="1">② Teorema</button><button class="tab" data-tab="example" data-de-target="1">③ Contoh soal</button><button class="tab" data-tab="apply" data-de-target="1">④ Penerapan</button><button class="tab" data-tab="quiz" data-de-target="1">⑤ Kuis</button></nav>
+
+<section class="page active" id="explore" data-de-target="1"><div class="grid" data-de-target="1"><div data-de-target="1">
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Markas Segitiga Siku-Siku</h2><p class="muted small" data-de-target="1" spellcheck="true">Coba geser sisi a dan b. Lihat deh, sisi miring (c) ikut berubah. coba aja sampai paham!</p>
+<div class="stage" data-de-target="1"><svg viewBox="0 0 420 330" role="img" aria-label="Segitiga siku-siku dengan persegi pada ketiga sisinya" data-de-target="1">
+<polygon id="tri" points="80,260 80,125 260,260" fill="#dff7f2" stroke="#0f766e" stroke-width="4" data-de-target="1"></polygon>
+<path d="M70 238 H92 V260" fill="none" stroke="#17324d" stroke-width="2" data-de-target="1"></path>
+<text id="labA" x="60" y="192.5" font-size="16" font-weight="bold" fill="#dc2626" data-de-target="1">a</text><text id="labB" x="170" y="282" font-size="16" font-weight="bold" fill="#2563eb" data-de-target="1">b</text><text id="labC" x="166" y="180.5" font-size="16" font-weight="bold" fill="#d97706" data-de-target="1">c</text>
+<rect id="sqA" x="70" y="90" width="0" height="0" fill="#fca5a5" fill-opacity=".55" stroke="#dc2626" stroke-width="2" data-de-target="1"></rect>
+<rect id="sqB" x="70" y="260" width="0" height="0" fill="#93c5fd" fill-opacity=".55" stroke="#2563eb" stroke-width="2" data-de-target="1"></rect>
+<polygon id="sqC" points="" fill="#fcd34d" fill-opacity=".55" stroke="#d97706" stroke-width="2" data-de-target="1"></polygon>
+<text x="210" y="25" text-anchor="middle" font-size="12" fill="#64748b" data-de-target="1">Ilustrasi hubungan luas persegi pada sisi segitiga</text>
+</svg><div class="small muted" style="text-align:center" data-de-target="1">Segitiga ini punya satu sudut 90°. Sisi c adalah sisi miring yang posisinya berhadapan dengan sudut siku-siku.</div></div>
+<div class="range-row" data-de-target="1"><div class="range-head" data-de-target="1"><label for="sideA" data-de-target="1" spellcheck="true">Sisi a</label><b id="aVal" data-de-target="1" spellcheck="true">3 satuan</b></div><input id="sideA" type="range" min="3" max="12" value="3" data-de-target="1"></div>
+<div class="range-row" data-de-target="1"><div class="range-head" data-de-target="1"><label for="sideB" data-de-target="1" spellcheck="true">Sisi b</label><b id="bVal" data-de-target="1" spellcheck="true">4 satuan</b></div><input id="sideB" type="range" min="3" max="12" value="4" data-de-target="1"></div>
+<div class="metrics" data-de-target="1"><div class="metric" data-de-target="1" spellcheck="true"><span data-de-target="1" spellcheck="true">Sisi a</span><strong id="outA" data-de-target="1" spellcheck="true">3</strong></div><div class="metric" data-de-target="1" spellcheck="true"><span data-de-target="1" spellcheck="true">Sisi b</span><strong id="outB" data-de-target="1" spellcheck="true">4</strong></div><div class="metric" data-de-target="1" spellcheck="true"><span data-de-target="1" spellcheck="true">Sisi miring c</span><strong id="outC" data-de-target="1" spellcheck="true">5</strong></div><div class="metric" data-de-target="1" spellcheck="true"><span data-de-target="1" spellcheck="true">Luas persegi pada c</span><strong id="outC2" data-de-target="1" spellcheck="true">25</strong></div></div>
+<div class="info" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">CATATAN: Coba ubah-ubah angkanya disitu kamu akan mendapatkan polanya. Gimana? Mudah kaan!! kalau belum nemu lanjut aja ke TEOREMA nanti kamu akan menemukan rumusnya</b></div>
+<div class="info" id="relation" data-de-target="1" spellcheck="true">9 + 16 = 25. Hubungan luas persegi pada sisi-sisi segitiga terpenuhi.</div>
+</article>
+</div><div data-de-target="1">
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true"><div data-de-target="1">Katanya "tak kenal maka tak sayang"</div>yuk Kenalan dulu sama segitiganya</h2><div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Dua sisi pembentuk sudut siku-siku</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">a dan b</strong><p class="small muted" data-de-target="1" spellcheck="true">ketika dua sisi ini bertemu mereka akan membentuk sudut 90°.</p></div>
+<div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Sisi miring (hipotenusa)</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">c</strong><p class="small muted" data-de-target="1" spellcheck="true">Ini sisi paling panjang dan letaknya berhadapan dengan sudut 90°.</p></div>
+<div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Sudut siku-siku</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">90°</strong><p class="small muted" data-de-target="1" spellcheck="true">Sudut khas yang besarnya tepat 90°.</p></div>
+</article>
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Target kita</h2><ul data-de-target="1"><li data-de-target="1" spellcheck="true">Kenalan sama bagian-bagian segitiga siku-siku.</li><li data-de-target="1" spellcheck="true">Paham apa itu Teorema Pythagoras.</li><li data-de-target="1" spellcheck="true">Jago mencari panjang sisi yang belum diketahui.</li><li data-de-target="1" spellcheck="true">Bisa memakai rumusnya buat menyelesaikan masalah sehari-hari.</li></ul></article>
+</div></div></section>
+
+<section class="page" id="theory" data-de-target="1"><div class="grid" data-de-target="1"><article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Pythagoras itu apaa siiih? kok ribeet</h2>
+<p data-de-target="1" spellcheck="true">Gak ribet kokk!! Teorema Pythagoras menyatakan bahwa pada segitiga siku-siku, jumlah kuadrat panjang kedua sisi siku-sikunya sama dengan kuadrat panjang sisi miringnya. jadi sisi yang c kalo di ²&nbsp;itu sama kayak sisi a² ditambah sisi b²</p>
+<div class="formula" data-de-target="1" spellcheck="true"><strong data-de-target="1" spellcheck="true">a² + b² = c²</strong><p class="small muted" data-de-target="1" spellcheck="true">a dan b = sisi siku-siku; c = sisi miring.</p></div>
+<div class="stage" style="margin-top:12px" data-de-target="1"><svg viewBox="0 0 360 245" aria-label="Visual teorema Pythagoras" data-de-target="1"><polygon points="65,195 65,55 245,195" fill="#dff7f2" stroke="#0f766e" stroke-width="3" data-de-target="1"></polygon><path d="M65 175 H85 V195" fill="none" stroke="#17324d" stroke-width="2" data-de-target="1"></path><text x="48" y="130" fill="#dc2626" font-weight="bold" data-de-target="1">a</text><text x="150" y="218" fill="#2563eb" font-weight="bold" data-de-target="1">b</text><text x="165" y="112" fill="#d97706" font-weight="bold" data-de-target="1">c</text><text x="275" y="95" fill="#64748b" font-size="12" data-de-target="1">c adalah</text><text x="275" y="111" fill="#64748b" font-size="12" data-de-target="1">sisi miring</text></svg></div>
+</article><article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">gak cuma nyari sisi miring aja!! Kita juga bisa nyari sisi a atau b menggunakan rumus ini</h2><div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Mencari sisi miring</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">c = √(a² + b²)</strong></div><div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Mencari sisi siku-siku a</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">a = √(c² − b²)</strong></div><div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Mencari sisi siku-siku b</b><br data-de-target="1"><strong data-de-target="1" spellcheck="true">b = √(c² − a²)</strong></div><div class="info" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Catat baik-baik!</b><p class="small muted" data-de-target="1" spellcheck="true">Ingat, sisi miring selalu paling panjang dan berhadapan dengan sudut 90°. Jangan sampai ketuker, ya!</p></div></article></div></section>
+
+<section class="page" id="example" data-de-target="1"><div class="grid" data-de-target="1"><article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Contoh 1 — cari sisi miring, yuk!</h2><p data-de-target="1" spellcheck="true">Sebuah segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm. Tentukan sisi miringnya.</p>
+<div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Diketahui</b><br data-de-target="1">a = 6 cm, b = 8 cm</div><div class="formula" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Gunakan rumus</b><br data-de-target="1">c² = a² + b²<br data-de-target="1">c² = 6² + 8²<br data-de-target="1">c² = 36 + 64 = 100<br data-de-target="1"><strong data-de-target="1" spellcheck="true">c = √100 = 10 cm</strong></div><div class="info" data-de-target="1" spellcheck="true">Nah, panjang sisi miringnya adalah <b data-de-target="1" spellcheck="true">10 cm</b>.</div></article>
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Contoh 2 — cari sisi siku-siku, yuk!</h2><p data-de-target="1" spellcheck="true">Sisi miring sebuah segitiga adalah 13 cm. Salah satu sisi siku-sikunya 5 cm. Berapa panjang sisi siku-siku lainnya?</p>
+<div class="formula" data-de-target="1" spellcheck="true">c² = a² + b²<br data-de-target="1">b² = c² − a²<br data-de-target="1">b² = 13² − 5²<br data-de-target="1">b² = 169 − 25 = 144<br data-de-target="1"><strong data-de-target="1" spellcheck="true">b = √144 = 12 cm</strong></div><div class="info" data-de-target="1" spellcheck="true">Jadi, panjang sisi siku-siku satunya lagi adalah <b data-de-target="1" spellcheck="true">12 cm</b>.</div></article></div></section>
+
+<section class="page" id="apply" data-de-target="1"><div class="grid" data-de-target="1"><article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Emangnya berguna yaa di kehidupan sehari-hari??</h2><p data-de-target="1" spellcheck="true">Ett, jangan salah, gak ada pelajaran yang tidak berguna buat dipelajari!&nbsp; &nbsp; &nbsp;&nbsp;</p><div data-de-target="1">Bayangin ada tangga sepanjang 5 meter disandarkan ke dinding. Jarak kaki tangga ke dinding 3 meter. Kira-kira, setinggi apa ujung tangganya?</div><p data-de-target="1" spellcheck="true"></p>
+<div class="stage" data-de-target="1"><svg viewBox="0 0 360 250" aria-label="Tangga bersandar pada dinding" data-de-target="1"><path d="M45 210 H320 M270 210 V30" stroke="#64748b" stroke-width="5" fill="none" data-de-target="1"></path><path d="M90 210 L270 30" stroke="#d97706" stroke-width="8" stroke-linecap="round" data-de-target="1"></path><path d="M250 210 V190 H270" fill="none" stroke="#17324d" stroke-width="2" data-de-target="1"></path><text x="165" y="230" fill="#2563eb" font-weight="bold" data-de-target="1">3 m</text><text x="278" y="125" fill="#dc2626" font-weight="bold" data-de-target="1">?</text><text x="155" y="105" fill="#d97706" font-weight="bold" data-de-target="1">5 m</text><text x="45" y="22" fill="#64748b" font-size="12" data-de-target="1">Dinding</text></svg></div>
+<div class="formula" data-de-target="1" spellcheck="true">Tinggi² = 5² − 3²<br data-de-target="1">= 25 − 9 = 16<br data-de-target="1"><strong data-de-target="1" spellcheck="true">Tinggi = 4 meter</strong></div><div class="info" data-de-target="1" spellcheck="true">Yes! Ujung tangga mencapai ketinggian <b data-de-target="1" spellcheck="true">4 meter</b>.</div></article>
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Sekarang giliran kamu!</h2><p class="small muted" data-de-target="1" spellcheck="true">Geser angkanya, lalu lihat hasilnya. Gampang, kan?</p>
+<div class="range-row" data-de-target="1"><div class="range-head" data-de-target="1"><label for="calcA" data-de-target="1" spellcheck="true">Sisi a (cm)</label><b id="calcAVal" data-de-target="1" spellcheck="true">5 cm</b></div><input type="range" id="calcA" min="1" max="20" value="5" data-de-target="1"></div>
+<div class="range-row" data-de-target="1"><div class="range-head" data-de-target="1"><label for="calcB" data-de-target="1" spellcheck="true">Sisi b (cm)</label><b id="calcBVal" data-de-target="1" spellcheck="true">12 cm</b></div><input type="range" id="calcB" min="1" max="20" value="12" data-de-target="1"></div>
+<div class="metric" data-de-target="1" spellcheck="true"><span data-de-target="1" spellcheck="true">Panjang sisi miring</span><strong id="calcC" data-de-target="1" spellcheck="true">13 cm</strong></div><div class="info" id="calcSteps" data-de-target="1" spellcheck="true">c = √(5² + 12²) = √169 = 13 cm</div></article></div></section>
+
+<section class="page" id="quiz" data-de-target="1"><div class="grid" data-de-target="1"><article class="card" data-de-target="1"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Gimana udah paham? Yuk coba latihan soall!!</h2><b id="score" data-de-target="1" spellcheck="true">Skor: 0</b></div><div class="progress" style="margin:12px 0" data-de-target="1"><div id="quizProgress" style="width: 0%;" data-de-target="1"></div></div><div class="small muted" id="questionNo" data-de-target="1">SOAL 1 DARI 5</div><h3 id="question" style="font-size:20px;margin-top:12px" data-de-target="1" spellcheck="true">Sebuah segitiga siku-siku memiliki sisi 3 cm dan 4 cm. Panjang sisi miringnya adalah ...</h3><div id="options" data-de-target="1"><button class="answer" data-choice="0" data-de-target="1">A. 5 cm</button><button class="answer" data-choice="1" data-de-target="1">B. 6 cm</button><button class="answer" data-choice="2" data-de-target="1">C. 7 cm</button><button class="answer" data-choice="3" data-de-target="1">D. 8 cm</button></div><div class="feedback" id="quizFeedback" aria-live="polite" data-de-target="1">Pilih jawaban yang menurut kamu paling tepat. Gas!</div><button class="btn primary" id="next" disabled="" style="width: 100%; margin-top: 12px; display: block;" data-de-target="1">Lanjut, yuk! →</button><button class="btn" id="restartQuiz" style="width:100%;margin-top:8px;display:none" data-de-target="1">↺ Ulangi kuis</button></article>
+<article class="card" data-de-target="1"><h2 data-de-target="1" spellcheck="true">Biar makin jago, ikuti tips ini</h2><ul data-de-target="1"><li data-de-target="1" spellcheck="true">Cek dulu: segitiganya harus siku-siku.</li><li data-de-target="1" spellcheck="true">Kenali sisi miringnya dulu, jangan asal pilih.</li><li data-de-target="1" spellcheck="true">Pakai rumus yang cocok dengan sisi yang dicari.</li><li data-de-target="1" spellcheck="true">Hitung kuadrat dan akarnya pelan-pelan, biar nggak salah.</li><li data-de-target="1" spellcheck="true">Jangan lupa tulis satuannya, ya.</li></ul><div class="info" data-de-target="1" spellcheck="true"><b data-de-target="1" spellcheck="true">Kamu pasti bisa!</b><p class="small muted" data-de-target="1" spellcheck="true">Kerjakan kuisnya, cek pembahasannya, lalu coba lagi.&nbsp;</p><p class="small muted" data-de-target="1" spellcheck="true"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-family: Montserrat-FF, Arial, Tahoma, sans-serif; font-size: 16px;" data-de-target="1" spellcheck="true">"Kalo ada cobaan, cobain! Kalo ada halangan, halangin! Kalo ada pelajaran, pelajari"</span></p></div></article></div></section>
+<footer data-de-target="1" spellcheck="true"><span style="color: rgb(0, 0, 0); font-family: Montserrat-FF, Arial, Tahoma, sans-serif; font-size: 16px; text-align: start; background-color: rgb(255, 255, 255);" data-de-target="1" spellcheck="true">"Jika kamu tak tahan penatnya belajar, maka kamu akan menanggung perihnya kebodohan"&nbsp;&nbsp;</span><div data-de-target="1"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-family: Montserrat-FF, Arial, Tahoma, sans-serif; font-size: 16px; text-align: start;" data-de-target="1" spellcheck="true">- Imam Syafi'i -</span></div></footer></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),fmt=n=>Number(n.toFixed(2)).toLocaleString('id-ID',{maximumFractionDigits:2});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))}));
+function explore(){let a=+$('sideA').value,b=+$('sideB').value,c=Math.sqrt(a*a+b*b);$('aVal').textContent=a+' satuan';$('bVal').textContent=b+' satuan';$('outA').textContent=a;$('outB').textContent=b;$('outC').textContent=fmt(c);$('outC2').textContent=fmt(c*c);$('relation').textContent=`${a*a} + ${b*b} = ${fmt(c*c)}. Hubungan luas persegi pada sisi-sisi segitiga terpenuhi.`;
+// normalize diagram to a readable right triangle
+let scale=180/Math.max(a,b),ah=a*scale,bw=b*scale,x=80,y=260;
+$('tri').setAttribute('points',`${x},${y} ${x},${y-ah} ${x+bw},${y}`);
+$('labA').setAttribute('x',x-20);$('labA').setAttribute('y',y-ah/2);$('labB').setAttribute('x',x+bw/2);$('labB').setAttribute('y',y+22);$('labC').setAttribute('x',x+bw/2-4);$('labC').setAttribute('y',y-ah/2-12);
+}
+$('sideA').oninput=explore;$('sideB').oninput=explore;explore();
+function calc(){let a=+$('calcA').value,b=+$('calcB').value,c=Math.sqrt(a*a+b*b);$('calcAVal').textContent=a+' cm';$('calcBVal').textContent=b+' cm';$('calcC').textContent=fmt(c)+' cm';$('calcSteps').textContent=`c = √(${a}² + ${b}²) = √${a*a+b*b} = ${fmt(c)} cm`;}
+$('calcA').oninput=calc;$('calcB').oninput=calc;calc();
+const questions=[
+{q:'Sebuah segitiga siku-siku memiliki sisi 3 cm dan 4 cm. Panjang sisi miringnya adalah ...',o:['5 cm','6 cm','7 cm','8 cm'],a:0,e:'c = √(3² + 4²) = √25 = 5 cm.'},
+{q:'Sisi miring pada segitiga siku-siku disebut juga ...',o:['Alas','Tinggi','Hipotenusa','Diameter'],a:2,e:'Hipotenusa adalah sisi terpanjang yang berhadapan dengan sudut 90°.'},
+{q:'Jika sisi siku-siku 5 cm dan 12 cm, sisi miringnya adalah ...',o:['10 cm','12 cm','13 cm','17 cm'],a:2,e:'c = √(25 + 144) = √169 = 13 cm.'},
+{q:'Sisi miring 10 cm dan salah satu sisi siku-siku 6 cm. Sisi lainnya adalah ...',o:['4 cm','6 cm','8 cm','12 cm'],a:2,e:'b = √(10² − 6²) = √64 = 8 cm.'},
+{q:'Sebuah tangga 13 m bersandar pada dinding. Jarak kaki tangga ke dinding 5 m. Tinggi yang dicapai adalah ...',o:['8 m','10 m','12 m','18 m'],a:2,e:'Tinggi = √(13² − 5²) = √144 = 12 m.'}
+];let qi=0,score=0,answered=false;
+function render(){let q=questions[qi];answered=false;$('questionNo').textContent=`SOAL ${qi+1} DARI 5`;$('question').textContent=q.q;$('options').innerHTML=q.o.map((v,i)=>`<button class="answer" data-choice="${i}">${String.fromCharCode(65+i)}. ${v}</button>`).join('');$('quizFeedback').textContent='Pilih jawaban yang menurut kamu paling tepat. Gas!';$('quizFeedback').style.color='';$('next').disabled=true;$('next').style.display='block';$('next').textContent=qi===4?'Lihat hasil':'Lanjut, yuk! →';$('restartQuiz').style.display='none';$('quizProgress').style.width=(qi/5*100)+'%';$('score').textContent='Skor: '+score}
+$('options').onclick=e=>{let btn=e.target.closest('[data-choice]');if(!btn||answered)return;answered=true;let q=questions[qi],n=+btn.dataset.choice;document.querySelectorAll('[data-choice]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.a)x.classList.add('correct')});if(n===q.a){score+=20;$('quizFeedback').textContent='✓ Mantap, jawaban kamu benar! '+q.e;$('quizFeedback').style.color='#15803d'}else{$('quizFeedback').textContent='Ups, belum pas. Yuk pahami pembahasannya: '+q.e;$('quizFeedback').style.color='#b45309'}$('score').textContent='Skor: '+score;$('quizProgress').style.width=((qi+1)/5*100)+'%';$('next').disabled=false};
+$('next').onclick=()=>{if(!answered)return;if(qi<4){qi++;render()}else{$('questionNo').textContent='HASIL AKHIR';$('question').textContent='Challenge selesai! Skor kamu: '+score+' dari 100';$('options').innerHTML='';$('quizFeedback').textContent=score===100?'Wih, sempurna! Kamu jago banget menaklukkan Pythagoras!':score>=60?'Keren! Tinggal review soal yang masih keliru, ya.':'Santai, jangan nyerah! Baca lagi materinya, lalu coba sekali lagi. Kamu pasti bisa!';$('next').style.display='none';$('restartQuiz').style.display='block'}};
+$('restartQuiz').onclick=()=>{qi=0;score=0;render()};render();
+})();
+</script>
+
+
+
+
+<script>
+(()=>{
+  const toolbar = document.querySelector('.edit-toolbar');
+  const toggle = document.getElementById('toggleEdit');
+  const download = document.getElementById('downloadEdited');
+  const reset = document.getElementById('resetEdits');
+  const hint = document.getElementById('editHint');
+  let editing = false;
+
+  // Make visible text-bearing elements editable, without making controls or
+  // interactive calculation areas interfere with their normal behavior.
+  const selectors = 'h1,h2,h3,p,li,span,b,strong,em,label,footer,.formula,.info,.metric';
+  function setEditing(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll(selectors).forEach(el=>{
+      if (el.closest('.edit-toolbar')) return;
+      if (el.closest('button,input,script,style,nav')) return;
+      el.contentEditable = on ? 'true' : 'false';
+      el.dataset.editable = 'true';
+      el.spellcheck = true;
+    });
+    // Allow editing labels/text inside the SVG illustrations as well.
+    document.querySelectorAll('svg text').forEach(el=>{
+      el.setAttribute('contenteditable', on ? 'true' : 'false');
+      el.dataset.editable = 'true';
+    });
+    toggle.textContent = on ? '✅ Selesai Edit' : '✏️ Aktifkan Edit';
+    hint.textContent = on
+      ? 'Mode edit aktif: klik teks untuk mengubahnya. Klik “Selesai Edit” sebelum mengunduh.'
+      : 'Aktifkan mode edit, lalu klik teks yang ingin diubah. Geser angka dan kuis tetap berfungsi.';
+  }
+  toggle.addEventListener('click',()=>setEditing(!editing));
+  download.addEventListener('click',()=>{
+    const wasEditing = editing;
+    setEditing(false);
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('.edit-toolbar')?.remove();
+    clone.querySelectorAll('[contenteditable]').forEach(el=>{
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('data-editable');
+    });
+    const blob = new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'PYTHAGORAS_HASIL_EDIT.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    if (wasEditing) setEditing(true);
+    hint.textContent = 'File HTML hasil edit berhasil disiapkan untuk diunduh.';
+  });
+  reset.addEventListener('click',()=>{
+    if(confirm('Muat ulang halaman dari file asli? Perubahan yang belum diunduh akan hilang.')){
+      location.reload();
+    }
+  });
+})();
+</script>
+
+
+<script>
+(()=>{
+ const panel=document.getElementById('designEditor');
+ const $=id=>document.getElementById(id);
+ const styleFields={
+  deColor:['color',v=>v],deBg:['backgroundColor',v=>v],
+  deFontSize:['fontSize',v=>v+'px'],deFont:['fontFamily',v=>v],
+  dePadding:['padding',v=>v+'px'],deMargin:['margin',v=>v+'px'],
+  deRadius:['borderRadius',v=>v+'px'],deWidth:['width',v=>v+'%'],
+  deAlign:['textAlign',v=>v],deWeight:['fontWeight',v=>v],
+  deDisplay:['display',v=>v],deBorder:['border',v=>v]
+ };
+ let selected=null, selecting=false;
+ const excluded='#designEditor,.edit-toolbar,script,style,svg,svg *';
+ function openPanel(){panel.hidden=false;}
+ function pick(el){
+  if(selected)selected.classList.remove('de-selected');
+  selected=el;
+  if(!selected)return;
+  selected.classList.add('de-selected');
+  const cs=getComputedStyle(selected);
+  $('deColor').value=toHex(cs.color,'#17324d');
+  $('deBg').value=toHex(cs.backgroundColor,'#ffffff');
+  $('deFontSize').value=parseFloat(cs.fontSize)||16;
+  $('deFont').value=['Arial','Georgia','Verdana','Tahoma','Trebuchet MS','Courier New','system-ui'].includes(cs.fontFamily.replaceAll('"','').split(',')[0])?cs.fontFamily.replaceAll('"','').split(',')[0]:'';
+  $('dePadding').value=parseFloat(cs.paddingTop)||0;
+  $('deMargin').value=parseFloat(cs.marginTop)||0;
+  $('deRadius').value=parseFloat(cs.borderTopLeftRadius)||0;
+  $('deWidth').value=Math.min(100,Math.max(10,Math.round(selected.getBoundingClientRect().width/Math.max(1,selected.parentElement.getBoundingClientRect().width)*100)));
+  $('deAlign').value=['left','center','right','justify'].includes(cs.textAlign)?cs.textAlign:'';
+  $('deWeight').value=['400','600','700','800'].includes(cs.fontWeight)?cs.fontWeight:'';
+  $('deDisplay').value=cs.display==='none'?'none':'';
+  $('deBorder').value='';
+  $('deText').value=(selected.children.length===0?selected.textContent:'');
+ }
+ function toHex(rgb,fallback){
+  if(!rgb||rgb==='transparent'||rgb==='rgba(0, 0, 0, 0)')return fallback;
+  const m=rgb.match(/\d+/g);if(!m||m.length<3)return fallback;
+  return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('');
+ }
+ document.querySelectorAll('body *').forEach(el=>{
+  if(!el.closest('#designEditor,.edit-toolbar,script,style'))el.dataset.deTarget='1';
+ });
+ $('deSelect').onclick=()=>{selecting=true;document.body.classList.add('de-selecting');$('deSelect').textContent='Klik elemen yang ingin diedit…'};
+ document.addEventListener('click',e=>{
+  if(!selecting||e.target.closest('#designEditor,.edit-toolbar'))return;
+  const el=e.target.closest('[data-de-target="1"]');
+  if(!el||el.matches(excluded))return;
+  e.preventDefault();e.stopPropagation();selecting=false;document.body.classList.remove('de-selecting');
+  $('deSelect').textContent='🖱️ Pilih elemen di halaman';pick(el);
+ },true);
+ Object.entries(styleFields).forEach(([id,[prop,convert]])=>{
+  $(id).addEventListener('input',()=>{if(selected)selected.style[prop]=convert($(id).value)});
+ });
+ $('deText').addEventListener('input',()=>{
+  if(selected&&selected.children.length===0)selected.textContent=$('deText').value;
+ });
+ $('deUp').onclick=()=>{if(selected&&selected.previousElementSibling)selected.parentNode.insertBefore(selected,selected.previousElementSibling)};
+ $('deDown').onclick=()=>{if(selected&&selected.nextElementSibling)selected.parentNode.insertBefore(selected.nextElementSibling,selected)};
+ $('deHide').onclick=()=>{if(selected){selected.style.display='none';selected.classList.remove('de-selected');selected=null}};
+ $('deReset').onclick=()=>{if(selected){selected.removeAttribute('style');pick(selected)}};
+ $('dePageBg').oninput=e=>document.body.style.backgroundColor=e.target.value;
+ $('dePrimary').oninput=e=>{
+  document.documentElement.style.setProperty('--teal',e.target.value);
+  document.querySelectorAll('.btn.primary,.tab.active').forEach(el=>{el.style.backgroundColor=e.target.value;el.style.borderColor=e.target.value});
+ };
+ $('deClose').onclick=()=>{panel.hidden=true;if(selected)selected.classList.remove('de-selected');selected=null};
+ $('deSave').onclick=()=>{
+  if(selected)selected.classList.remove('de-selected');
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector('#designEditor')?.remove();
+  clone.querySelector('.edit-toolbar')?.remove();
+  clone.querySelectorAll('[contenteditable],[data-editable],[data-de-target],.de-selected').forEach(el=>{
+   el.removeAttribute('contenteditable');el.removeAttribute('data-editable');el.removeAttribute('data-de-target');el.classList.remove('de-selected');
+  });
+  const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='PYTHAGORAS_DESAIN_KUSTOM.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ };
+ $('dePrint').onclick=()=>window.print();
+ // Add a clear entry point to the existing toolbar.
+ const bar=document.querySelector('.edit-toolbar');
+ if(bar){
+  const b=document.createElement('button');b.type='button';b.textContent='🎨 Edit Seluruh Desain';
+  b.addEventListener('click',openPanel);bar.appendChild(b);
+ }
+})();
+</script>
+
+</body></html>
