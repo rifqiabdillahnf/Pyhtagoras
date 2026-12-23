@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head></head><body class="__wc_move">\n\n\n\n\n\n\n\n
+<html lang="id"><head></head><body class="__wc_move">
 <meta charset="UTF-8" data-de-target="1">
 <meta name="viewport" content="width=device-width, initial-scale=1" data-de-target="1">
 <title data-de-target="1">Lab Matematika Santuy — Pythagoras Kelas VIII SMP</title>
@@ -243,7 +243,7 @@ const questions=[
 ];let qi=0,score=0,answered=false;
 function render(){let q=questions[qi];answered=false;$('questionNo').textContent=`SOAL ${qi+1} DARI 5`;$('question').textContent=q.q;$('options').innerHTML=q.o.map((v,i)=>`<button class="answer" data-choice="${i}">${String.fromCharCode(65+i)}. ${v}</button>`).join('');$('quizFeedback').textContent='Pilih jawaban yang menurut kamu paling tepat. Gas!';$('quizFeedback').style.color='';$('next').disabled=true;$('next').style.display='block';$('next').textContent=qi===4?'Lihat hasil':'Lanjut, yuk! →';$('restartQuiz').style.display='none';$('quizProgress').style.width=(qi/5*100)+'%';$('score').textContent='Skor: '+score}
 $('options').onclick=e=>{let btn=e.target.closest('[data-choice]');if(!btn||answered)return;answered=true;let q=questions[qi],n=+btn.dataset.choice;document.querySelectorAll('[data-choice]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.a)x.classList.add('correct')});if(n===q.a){score+=20;$('quizFeedback').textContent='✓ Mantap, jawaban kamu benar! '+q.e;$('quizFeedback').style.color='#15803d'}else{$('quizFeedback').textContent='Ups, belum pas. Yuk pahami pembahasannya: '+q.e;$('quizFeedback').style.color='#b45309'}$('score').textContent='Skor: '+score;$('quizProgress').style.width=((qi+1)/5*100)+'%';$('next').disabled=false};
-$('next').onclick=()=>{if(!answered)return;if(qi<4){qi++;render()}else{$('questionNo').textContent='HASIL AKHIR';$('question').textContent='Challenge selesai! Skor kamu: '+score+' dari 100';$('options').innerHTML='';$('quizFeedback').textContent=score===100?'Wih, sempurna! Kamu jago banget menaklukkan Pythagoras!':score>=60?'Keren! Tinggal review soal yang masih keliru, ya.':'Santai, jangan nyerah! Baca lagi materinya, lalu coba sekali lagi. Kamu pasti bisa!';$('next').style.display='none';$('restartQuiz').style.display='block'}};
+$('next').onclick=()=>{if(!answered)return;if(qi<4){qi++;render()}else{$('questionNo').textContent='HASIL AKHIR';$('question').textContent='Challenge selesai! Skor kamu: '+score+' dari 100';$('options').innerHTML='';$('quizFeedback').textContent=score===100?'Wih, selayaknya lagu andra and the backbone (sempurna!)':score>=60?'Keren! Tinggal review soal yang masih keliru, ya.':'Santai, jangan nyerah! Baca lagi materinya, lalu coba sekali lagi. Kamu pasti bisa!';$('next').style.display='none';$('restartQuiz').style.display='block'}};
 $('restartQuiz').onclick=()=>{qi=0;score=0;render()};render();
 })();
 </script>
